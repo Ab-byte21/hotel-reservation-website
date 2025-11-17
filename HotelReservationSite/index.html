@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Abel Hotel | Luxury Reservation System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Arsema Hotel – Professional hotel booking website with room search, reservation system, and admin dashboard."
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Icons (for amenities etc.) -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    integrity="sha512-RO1mF9Q..."
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark">A</span>
+        <div class="brand-text">
+          <span class="brand-name">Abel Hotel</span>
+          <span class="brand-tagline">Urban Luxury & Comfort</span>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <button class="nav-link active" data-target="hero-section">Home</button>
+        <button class="nav-link" data-target="rooms-section">Rooms</button>
+        <button class="nav-link" data-target="booking-section">Reservation</button>
+        <button class="nav-link" data-target="admin-section">Admin</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO / SEARCH -->
+  <section id="hero-section" class="hero-section section section--active">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <div class="hero-text">
+        <h1>Book Your Stay in Seconds.</h1>
+        <p>
+          Modern rooms, downtown location, and a seamless booking experience.
+          Search, reserve, and manage stays all in one place.
+        </p>
+        <ul class="hero-highlights">
+          <li><i class="fa-solid fa-wifi"></i> Free high-speed Wi-Fi</li>
+          <li><i class="fa-solid fa-mug-hot"></i> Breakfast included</li>
+          <li><i class="fa-solid fa-car"></i> Secure parking</li>
+        </ul>
+      </div>
+
+      <div class="card hero-search-card">
+        <h2 class="card-title">Find Available Rooms</h2>
+        <form id="search-form" class="form-grid">
+          <div class="form-group">
+            <label for="checkIn">Check-in</label>
+            <input type="date" id="checkIn" required />
+          </div>
+          <div class="form-group">
+            <label for="checkOut">Check-out</label>
+            <input type="date" id="checkOut" required />
+          </div>
+          <div class="form-group">
+            <label for="guests">Guests</label>
+            <input type="number" id="guests" min="1" value="1" required />
+          </div>
+          <div class="form-group">
+            <label for="roomType">Room Type</label>
+            <select id="roomType">
+              <option value="any">Any</option>
+              <option value="single">Single</option>
+              <option value="double">Double</option>
+              <option value="suite">Suite</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary">Search Rooms</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROOMS SECTION -->
+  <section id="rooms-section" class="section">
+    <div class="container">
+      <header class="section-header">
+        <div>
+          <h2>Available Rooms</h2>
+          <p class="section-subtitle">
+            Browse our curated selection of rooms and suites.
+          </p>
+        </div>
+        <p class="section-subtitle small">
+          Tip: Use the search on the home section to filter by dates & guests.
+        </p>
+      </header>
+
+      <div id="room-results" class="grid grid--rooms"></div>
+      <p id="no-rooms" class="muted hidden">No rooms found for your search criteria.</p>
+    </div>
+  </section>
+
+  <!-- BOOKING SECTION -->
+  <section id="booking-section" class="section">
+    <div class="container">
+      <header class="section-header">
+        <div>
+          <h2>Reservation Details</h2>
+          <p class="section-subtitle">
+            Review your room and enter your details to confirm your stay.
+          </p>
+        </div>
+      </header>
+
+      <div id="selected-room-summary" class="card room-summary hidden"></div>
+
+      <div class="card card-split">
+        <form id="booking-form" class="form-grid booking-form">
+          <input type="hidden" id="bookingRoomId" />
+
+          <div class="form-group">
+            <label for="guestName">Full Name</label>
+            <input type="text" id="guestName" placeholder="Abel Welde" required />
+          </div>
+
+          <div class="form-group">
+            <label for="guestEmail">Email</label>
+            <input type="email" id="guestEmail" placeholder="you@example.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="bookingCheckIn">Check-in</label>
+            <input type="date" id="bookingCheckIn" required />
+          </div>
+
+          <div class="form-group">
+            <label for="bookingCheckOut">Check-out</label>
+            <input type="date" id="bookingCheckOut" required />
+          </div>
+
+          <div class="form-group">
+            <label for="bookingGuests">Guests</label>
+            <input type="number" id="bookingGuests" min="1" value="1" required />
+          </div>
+
+          <div class="form-group form-group--full">
+            <label for="specialRequests">Special Requests (optional)</label>
+            <textarea
+              id="specialRequests"
+              rows="3"
+              placeholder="Late check-in, high floor, allergen-free bedding, etc."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary full-width">
+            Confirm Reservation
+          </button>
+          <p id="booking-message" class="status-message"></p>
+        </form>
+
+        <aside class="booking-summary-panel">
+          <h3>Price Summary</h3>
+          <p class="muted small">
+            Prices are calculated per night and include taxes & fees.
+          </p>
+          <ul class="price-breakdown">
+            <li>
+              <span>Nights</span>
+              <span id="summary-nights">–</span>
+            </li>
+            <li>
+              <span>Rate per night</span>
+              <span id="summary-rate">$–</span>
+            </li>
+            <li class="total-row">
+              <span>Total</span>
+              <span id="summary-total">$–</span>
+            </li>
+          </ul>
+          <div class="info-badge">
+            <i class="fa-solid fa-lock"></i>
+            <span>Your reservation details are stored securely in the system.</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMIN PANEL -->
+  <section id="admin-section" class="section">
+    <div class="container">
+      <header class="section-header">
+        <div>
+          <h2>Admin Dashboard</h2>
+          <p class="section-subtitle">
+            Log in to view, manage, and analyze reservations.
+          </p>
+        </div>
+      </header>
+
+      <!-- LOGIN -->
+      <form id="admin-login-form" class="card form-grid form-grid--compact">
+        <div class="form-group">
+          <label for="adminUser">Username</label>
+          <input type="text" id="adminUser" placeholder="admin" required />
+        </div>
+        <div class="form-group">
+          <label for="adminPass">Password</label>
+          <input type="password" id="adminPass" placeholder="admin123" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Login</button>
+        <p id="admin-login-message" class="status-message"></p>
+      </form>
+
+      <!-- DASHBOARD -->
+      <div id="admin-dashboard" class="admin-layout hidden">
+        <div class="admin-top">
+          <div class="card stat-card">
+            <h3>Total Reservations</h3>
+            <p id="stat-total-reservations" class="stat-value">0</p>
+            <span class="muted small">All-time bookings</span>
+          </div>
+          <div class="card stat-card">
+            <h3>Total Revenue</h3>
+            <p id="stat-total-revenue" class="stat-value">$0</p>
+            <span class="muted small">From confirmed stays</span>
+          </div>
+          <div class="card stat-card">
+            <h3>Upcoming Stays</h3>
+            <p id="stat-upcoming" class="stat-value">0</p>
+            <span class="muted small">Check-in date in the future</span>
+          </div>
+        </div>
+
+        <div class="card admin-table-card">
+          <div class="admin-header">
+            <h3>Reservation List</h3>
+            <button id="refreshReservations" class="btn btn-outline">
+              <i class="fa-solid fa-rotate"></i> Refresh
+            </button>
+          </div>
+          <div class="table-wrapper">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Guest</th>
+                  <th>Email</th>
+                  <th>Room</th>
+                  <th>Check-in</th>
+                  <th>Check-out</th>
+                  <th>Guests</th>
+                  <th>Total ($)</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="reservation-table-body"></tbody>
+            </table>
+          </div>
+          <p id="no-reservations" class="muted">No reservations found.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> Abel Hotel. All rights reserved.</p>
+      <p class="muted small">
+        Developed by Abel • Room search • Online reservation • Admin dashboard
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
